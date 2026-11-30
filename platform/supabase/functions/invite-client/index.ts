@@ -11,7 +11,7 @@ Deno.serve(async request=>{
     const normalizedEmail=String(email||'').trim().toLowerCase();
     const normalizedName=String(displayName||'').trim();
     const normalizedTitle=String(title||'').trim();
-    const allowedCategories=['Banca y financiación','Deudas y negociación','Vivienda','Familia','Seguros e indemnizaciones','Consumo','Otro asunto'];
+    const allowedCategories=['Banca y financiación','Deudas y negociación','Vivienda','Familia','Seguros e indemnizaciones','Otro asunto'];
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)||normalizedEmail.length>254||normalizedName.length<2||normalizedName.length>120||normalizedTitle.length<3||normalizedTitle.length>160||!allowedCategories.includes(category))return respond({error:'INVALID_FIELDS'},400);
 
     const redirectTo='https://clientes.ratiosoluciones.es';
