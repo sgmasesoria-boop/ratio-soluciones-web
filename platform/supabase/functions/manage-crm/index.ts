@@ -4,7 +4,7 @@ import {sendCaseConfirmation} from '../_shared/case-email.ts';
 
 const statuses=['new','review','waiting','viable','proposal','contract','won','lost'];
 const statusLabels:Record<string,string>={new:'Nueva',review:'En estudio',waiting:'Falta información',viable:'Viable',proposal:'Propuesta enviada',contract:'Contrato pendiente',won:'Contratada',lost:'No viable / cerrada'};
-const categories=['Banca y financiación','Deudas y negociación','Vivienda','Hacienda e impuestos','Familia','Seguros e indemnizaciones','Consumo','Otro asunto'];
+const categories=['Banca y financiación','Deudas y negociación','Vivienda','Familia','Seguros e indemnizaciones','Otro asunto'];
 const clean=(value:unknown,max:number)=>String(value??'').trim().slice(0,max);
 const validEmail=(value:string)=>!value||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const validPhone=(value:string)=>!value||/^[0-9+() .-]{7,30}$/.test(value);
